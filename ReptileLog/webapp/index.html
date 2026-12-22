@@ -1,19 +1,236 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101713"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="도마뱀 기록"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-180.png"><title>REPTILE LOG | 성장 기록장</title><style>
-:root{font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif;color:#e9f0e9;background:#101713}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:11px 13px;background:#83d5a0;color:#102218;font-weight:700}button.secondary{background:#30483a;color:#eaf2e9}button.ghost{background:transparent;border:1px solid #46604d;color:#d6e6d9}button.danger{background:#693b3b;color:white}button.tiny{padding:7px 9px;font-size:12px}header{padding:22px 16px;background:#18231d;border-bottom:1px solid #34483a}header>div,main{max-width:760px;margin:auto}h1{font-size:22px;margin:0}header p{color:#aebdb0;font-size:13px;margin:5px 0 0}main{padding:18px 14px 75px}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px}.topline h2{margin:0;font-size:18px}.muted{color:#aebdb0;font-size:13px}.pets{display:grid;gap:9px;margin:14px 0 20px}.pet{background:#1b2920;border:1px solid #354c3d;border-radius:14px;overflow:hidden}.pet.open{border-color:#83d5a0}.pethead{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;background:transparent;color:#eaf2e9;padding:14px 15px}.pethead strong{font-size:18px;display:block}.pethead small{font-size:13px;color:#adbdaf;display:block;margin-top:5px}.arrow{color:#91d9a9;font-size:19px}.detail{padding:0 15px 15px;border-top:1px solid #36503f}.detailstats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.detailstats>div,.stat{background:#112017;border-radius:10px;padding:12px}.detailstats small,.stat small{display:block;color:#aebdb0;font-size:12px;margin-bottom:6px}.detailstats b{font-size:17px}.panel{background:#1b2920;border:1px solid #354c3d;border-radius:15px;padding:16px;margin-bottom:14px}.panel h2{font-size:18px;margin:0 0 15px}.stack{display:grid;gap:10px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}label{font-size:13px;color:#c0cfc2;display:block;margin-bottom:6px}input,select{display:block;width:100%;max-width:100%;min-width:0;padding:12px 11px;border-radius:9px;background:#101a14;border:1px solid #506554;color:#fff;font-size:16px;min-height:46px}input[type=date]{appearance:none;-webkit-appearance:none;display:block;min-width:0;width:100%;box-sizing:border-box}form{min-width:0}.field{min-width:0;width:100%}.chart{width:100%;height:auto;display:block}.legend{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 0}.legend span{font-size:12px;color:#c5d1c6}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}.stat{min-width:0;padding:10px}.stat b{font-size:16px;word-break:break-word}.note{font-size:12px;line-height:1.65;color:#bfd3c2;background:#253a2d;border-left:3px solid #83d5a0;border-radius:7px;padding:11px;margin-top:12px}.records{display:grid;gap:7px;margin-top:10px}.record{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #34483a;padding:8px 0}.record .muted{font-size:12px}.record button{flex-shrink:0}.hidden{display:none!important}.foot{color:#9bac9e;font-size:12px;line-height:1.65;margin-top:20px}.backup{display:flex;gap:8px;margin-top:16px}.backup button{flex:1;font-size:13px}.empty{text-align:center;color:#aebdb0;padding:28px 6px;font-size:13px}details summary{cursor:pointer;font-weight:700;padding:8px 0} @media(min-width:650px){.pets{grid-template-columns:1fr 1fr}.pet.open{grid-column:span 2}} 
-</style></head><body><header><div><h1>REPTILE LOG</h1><p>도마뱀 성장 기록장</p></div></header><main><div class="topline"><h2>내 도마뱀 <span class="muted" id="count"></span></h2><button id="add" class="secondary tiny">+ 개체 추가</button></div><div class="pets" id="pets"></div>
+:root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif;color:#e9f0e9;background:#101713}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:11px 13px;background:#83d5a0;color:#102218;font-weight:700}button.secondary{background:#30483a;color:#eaf2e9}button.ghost{background:transparent;border:1px solid #46604d;color:#d6e6d9}button.danger{background:#693b3b;color:white}button.tiny{padding:7px 9px;font-size:12px}header{background:#18231d;border-bottom:1px solid #34483a}header>div,main{max-width:760px;margin:auto}h1{font-size:22px;margin:0}header p{color:#aebdb0;font-size:13px;margin:5px 0 0}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px}.topline h2{margin:0;font-size:18px}.muted{color:#aebdb0;font-size:13px}.pets{display:grid;gap:9px;margin:14px 0 20px}.pet{background:#1b2920;border:1px solid #354c3d;border-radius:14px;overflow:hidden}.pet.open{border-color:#83d5a0}.pethead{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;background:transparent;color:#eaf2e9;padding:14px 15px}.pethead strong{font-size:18px;display:block}.pethead small{font-size:13px;color:#adbdaf;display:block;margin-top:5px}.arrow{color:#91d9a9;font-size:19px}.detail{padding:0 15px 15px;border-top:1px solid #36503f}.detailstats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.detailstats>div,.stat{background:#112017;border-radius:10px;padding:12px}.detailstats small,.stat small{display:block;color:#aebdb0;font-size:12px;margin-bottom:6px}.detailstats b{font-size:17px}.panel{background:#1b2920;border:1px solid #354c3d;border-radius:15px;padding:16px;margin-bottom:14px}.panel h2{font-size:18px;margin:0 0 15px}.stack{display:grid;gap:10px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}label{font-size:13px;color:#c0cfc2;display:block;margin-bottom:6px}input,select{display:block;width:100%;max-width:100%;min-width:0;padding:12px 11px;border-radius:9px;background:#101a14;border:1px solid #506554;color:#fff;font-size:16px;min-height:46px}input[type=date]{appearance:none;-webkit-appearance:none;display:block;min-width:0;width:100%;box-sizing:border-box}form{min-width:0}.field{min-width:0;width:100%}.chart{width:100%;height:auto;display:block}.legend{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 0}.legend span{font-size:12px;color:#c5d1c6}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}.stat{min-width:0;padding:10px}.stat b{font-size:16px;word-break:break-word}.note{font-size:12px;line-height:1.65;color:#bfd3c2;background:#253a2d;border-left:3px solid #83d5a0;border-radius:7px;padding:11px;margin-top:12px}.records{display:grid;gap:7px;margin-top:10px}.record{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #34483a;padding:8px 0}.record .muted{font-size:12px}.record button{flex-shrink:0}.hidden,[hidden]{display:none!important}.foot{color:#9bac9e;font-size:12px;line-height:1.65;margin-top:20px}.backup{display:flex;gap:8px;margin-top:16px}.backup button{flex:1;font-size:13px}.empty{text-align:center;color:#aebdb0;padding:28px 6px;font-size:13px}details summary{cursor:pointer;font-weight:700;padding:8px 0} @media(min-width:650px){.pets{grid-template-columns:1fr 1fr}.pet.open{grid-column:span 2}}
+header{padding:calc(22px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 22px calc(16px + env(safe-area-inset-left))}main{padding:18px calc(14px + env(safe-area-inset-right)) calc(75px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}
+.warning{background:#4a2f22;border:1px solid #a8683f;border-radius:12px;padding:13px;margin-bottom:16px;font-size:13px;line-height:1.6}.warning p{margin:0}.warning .actions{margin-top:10px}
+dialog{width:min(360px,calc(100vw - 32px));border:1px solid #46604d;border-radius:16px;padding:20px;background:#1b2920;color:#e9f0e9}dialog::backdrop{background:#000a}dialog p{margin:0 0 18px;white-space:pre-line;line-height:1.6;font-size:15px;overflow-wrap:anywhere}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);padding:12px 16px;border-radius:12px;background:#e9f0e9;color:#102218;font-size:14px;font-weight:700;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}.toast.show{opacity:1;visibility:visible}
+</style></head><body><header><div><h1>REPTILE LOG</h1><p>도마뱀 성장 기록장</p></div></header><main><div id="warning" class="warning hidden" role="alert"><p id="warningText"></p><div id="warningActions" class="actions"><button class="secondary tiny" id="damagedDownload">원본 내려받기</button><button class="danger tiny" id="damagedDelete">보관본 삭제</button></div></div><div class="topline"><h2>내 도마뱀 <span class="muted" id="count"></span></h2><button id="add" class="secondary tiny">+ 개체 추가</button></div><div class="pets" id="pets"></div>
 <section class="panel"><h2>성장 그래프</h2><div class="field"><label for="graphFilter">표시할 개체</label><select id="graphFilter"></select></div><div id="stats" class="stats"></div><svg class="chart" id="chart" viewBox="0 0 340 210" aria-label="체중 성장 그래프"></svg><div id="legend" class="legend"></div><div id="growthNote" class="note"></div></section>
-<section class="panel"><h2>체중 기록</h2><form id="weightForm" class="stack"><div class="field"><label for="recordAnimal">측정 개체</label><select id="recordAnimal" required></select></div><div class="field"><label for="measureDate">측정일</label><input id="measureDate" type="date" required></div><div class="field"><label for="weight">체중 (g)</label><input id="weight" type="number" min="0.1" max="10000" step="0.1" inputmode="decimal" placeholder="예: 36.5" required></div><button type="submit">체중 기록 저장</button></form><p class="muted">같은 날짜에 다시 입력하면 기존 기록이 수정됩니다.</p></section>
+<section class="panel"><h2 id="weightTitle">체중 기록</h2><form id="weightForm" class="stack"><div class="field"><label for="recordAnimal">측정 개체</label><select id="recordAnimal" required></select></div><div class="field"><label for="measureDate">측정일</label><input id="measureDate" type="date" required></div><div class="field"><label for="weight">체중 (g)</label><input id="weight" type="number" min="0.1" max="10000" step="0.1" inputmode="decimal" placeholder="예: 36.5" required></div><div class="actions"><button type="submit" id="weightSubmit">체중 기록 저장</button><button type="button" class="secondary hidden" id="cancelRecord">수정 취소</button></div></form><p class="muted">같은 날짜에 다시 입력하면 기존 기록이 수정됩니다.</p></section>
 <section class="panel hidden" id="editor"><h2 id="editorTitle">개체 정보 수정</h2><form id="animalForm" class="stack"><div class="field"><label for="animalName">이름</label><input id="animalName" required maxlength="40"></div><div class="field"><label for="species">종류</label><input id="species" list="speciesOptions" required maxlength="80"><datalist id="speciesOptions"><option value="크레스티드 게코"><option value="레오파드 게코"></datalist></div><div class="field"><label for="birth">출생일</label><input id="birth" type="date" required></div><div class="actions"><button type="submit">저장</button><button type="button" class="secondary" id="cancel">취소</button></div><button type="button" id="deleteAnimal" class="danger hidden">개체 삭제</button></form></section>
-<div class="backup"><button class="secondary" id="export">백업 내려받기</button><button class="secondary" id="importBtn">백업 불러오기</button><input type="file" id="importFile" accept="application/json" hidden></div><p class="foot">기록은 이 아이폰의 브라우저에 저장됩니다. 자동 동기화되지 않으므로 정기적으로 백업해 주세요. 적정 체중은 월령만으로 정상 여부를 판정할 수 없어 임의의 수치를 표시하지 않습니다.</p></main>
+<div class="backup"><button class="secondary" id="export">백업 내려받기</button><button class="secondary" id="importBtn">백업 불러오기</button><input type="file" id="importFile" accept=".json,application/json" hidden></div><p class="muted" id="stored"></p><p class="foot">기록은 이 기기의 브라우저에 저장됩니다. Safari와 홈 화면에 추가한 앱은 저장 공간이 서로 달라 기록이 공유되지 않으며, Safari에서만 쓰면 오래 열지 않았을 때 기록이 지워질 수 있습니다. 한 곳에서만 사용하고 정기적으로 백업해 주세요. 적정 체중은 월령만으로 정상 여부를 판정할 수 없어 임의의 수치를 표시하지 않습니다.</p></main><dialog id="dialog" aria-labelledby="dialogText"><p id="dialogText"></p><div class="actions"><button type="button" class="secondary" id="dialogNo">취소</button><button type="button" id="dialogYes">확인</button></div></dialog><div id="toast" class="toast" role="status"></div>
 <script>
-const KEY='reptile-log-v1',initial=[{id:'daegali',name:'대갈이',species:'크레스티드 게코',birth:'2026-06-02',records:[]},{id:'gyebok',name:'계볶이',species:'레오파드 게코',birth:'2026-07-14',records:[]},{id:'dwaeji',name:'돼지',species:'레오파드 게코',birth:'2026-06-22',records:[]}],colors=['#83d5a0','#f1ba67','#94adff','#d7a3e5','#69c8cf'];let animals;try{let p=JSON.parse(localStorage.getItem(KEY));animals=Array.isArray(p)?p:initial}catch{animals=initial}let expanded=null,graphFilter='all',recordAnimal=animals[0]?.id||'',editId=null,adding=false;const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),today=()=>{let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')},sort=a=>[...a.records].sort((x,y)=>x.date.localeCompare(y.date)),age=b=>{let d=new Date(b+'T00:00:00'),n=new Date();if(isNaN(d)||d>n)return null;let m=(n.getFullYear()-d.getFullYear())*12+n.getMonth()-d.getMonth();return Math.max(0,m-(n.getDate()<d.getDate()?1:0))},persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(animals));return true}catch{alert('저장 실패: 브라우저 저장 공간을 확인해 주세요.');return false}},animal=id=>animals.find(a=>a.id===id),scrollTo=id=>$(id).scrollIntoView({behavior:'smooth',block:'start'});
-$('measureDate').value=today();
-function render(){ $('count').textContent=animals.length+'마리';$('pets').innerHTML=animals.map((a,i)=>{let r=sort(a),last=r.at(-1),open=expanded===a.id;return `<article class="pet ${open?'open':''}"><button class="pethead" data-open="${esc(a.id)}"><span><strong>${esc(a.name)}</strong><small>${esc(a.species)} · ${age(a.birth)??'—'}개월</small></span><span class="arrow">${open?'⌃':'›'}</span></button>${open?`<div class="detail"><div class="detailstats"><div><small>최근 체중</small><b>${last?last.weight.toFixed(1)+' g':'기록 없음'}</b></div><div><small>출생일</small><b>${esc(a.birth)}</b></div></div><div class="actions"><button class="secondary tiny" data-focus="${esc(a.id)}">개별 그래프</button><button class="secondary tiny" data-editanimal="${esc(a.id)}">정보 수정</button></div><details style="margin-top:12px"><summary>체중 기록 내역 (${r.length}건)</summary><div class="records">${r.length?[...r].reverse().map(v=>`<div class="record"><div><b>${v.weight.toFixed(1)} g</b><div class="muted">${esc(v.date)}</div></div><div class="actions"><button class="secondary tiny" data-editrecord="${esc(a.id)}|${esc(v.date)}">수정</button><button class="danger tiny" data-delrecord="${esc(a.id)}|${esc(v.date)}">삭제</button></div></div>`).join(''):'<div class="empty">체중 기록이 없습니다.</div>'}</div></details></div>`:''}</article>`}).join('');
-document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{expanded=expanded===b.dataset.open?null:b.dataset.open;render()});document.querySelectorAll('[data-focus]').forEach(b=>b.onclick=()=>{graphFilter=b.dataset.focus;render();scrollTo('chart')});document.querySelectorAll('[data-editanimal]').forEach(b=>b.onclick=()=>showEditor(b.dataset.editanimal));document.querySelectorAll('[data-editrecord]').forEach(b=>b.onclick=()=>{let [id,date]=b.dataset.editrecord.split('|');recordAnimal=id;$('measureDate').value=date;$('weight').value=animal(id).records.find(r=>r.date===date).weight;render();scrollTo('weightForm')});document.querySelectorAll('[data-delrecord]').forEach(b=>b.onclick=()=>{let [id,date]=b.dataset.delrecord.split('|');if(confirm('해당 체중 기록을 삭제하시겠습니까?')){let a=animal(id);a.records=a.records.filter(r=>r.date!==date);persist();render()}});renderControls();renderChart()}
-function renderControls(){if(graphFilter!=='all'&&!animal(graphFilter))graphFilter='all';if(!animal(recordAnimal))recordAnimal=animals[0]?.id||'';$('graphFilter').innerHTML='<option value="all">전체 도마뱀 ('+animals.length+'마리)</option>'+animals.map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join('');$('graphFilter').value=graphFilter;$('recordAnimal').innerHTML=animals.map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join('');$('recordAnimal').value=recordAnimal}
-function renderChart(){let shown=graphFilter==='all'?animals:animals.filter(a=>a.id===graphFilter),rows=shown.flatMap(a=>sort(a).map(r=>({...r,id:a.id}))),dates=[...new Set(rows.map(r=>r.date))].sort(),svg=$('chart');$('legend').innerHTML=shown.map(a=>`<span><i class="dot" style="background:${colors[animals.indexOf(a)%colors.length]}"></i>${esc(a.name)}</span>`).join('');let latest=shown.map(a=>sort(a).at(-1)).filter(Boolean);$('stats').innerHTML=graphFilter==='all'?`<div class="stat"><small>관리 개체</small><b>${animals.length}마리</b></div><div class="stat"><small>측정 기록</small><b>${rows.length}건</b></div><div class="stat"><small>기록된 개체</small><b>${latest.length}마리</b></div>`:(()=>{let a=shown[0],r=a?sort(a):[],l=r.at(-1),p=r.at(-2);return `<div class="stat"><small>최근 체중</small><b>${l?l.weight.toFixed(1)+' g':'—'}</b></div><div class="stat"><small>직전 대비</small><b>${l&&p?(l.weight-p.weight>0?'+':'')+(l.weight-p.weight).toFixed(1)+' g':'—'}</b></div><div class="stat"><small>현재 월령</small><b>${a?(age(a.birth)??'—')+'개월':'—'}</b></div>`})();$('growthNote').textContent=graphFilter==='all'?'세 마리의 실제 측정값을 한 그래프에 표시합니다. 종마다 성장 속도와 체중 범위가 다르므로 추세를 중심으로 확인하세요.':`${shown[0]?.name||''} · ${shown[0]?.species||''}. 월령별 적정 체중은 개체차가 크므로 검증되지 않은 정상 범위를 임의로 제시하지 않습니다.`;if(!rows.length){svg.innerHTML='<text x="170" y="105" text-anchor="middle" fill="#aebdb0" font-size="13">체중을 기록하면 그래프가 표시됩니다.</text>';return}let vals=rows.map(r=>r.weight),low=Math.max(0,Math.min(...vals)*.8),high=Math.max(...vals)*1.15+1,x=d=>dates.length===1?170:45+dates.indexOf(d)*280/(dates.length-1),y=w=>175-(w-low)/(high-low)*145;let h='';for(let i=0;i<4;i++){let v=low+(high-low)*i/3,yy=y(v);h+=`<line x1="40" y1="${yy}" x2="330" y2="${yy}" stroke="#405a47" stroke-dasharray="3 4"/><text x="36" y="${yy+4}" text-anchor="end" fill="#aebdb0" font-size="10">${v.toFixed(0)}</text>`}shown.forEach(a=>{let r=sort(a),c=colors[animals.indexOf(a)%colors.length];h+=`<polyline fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round" points="${r.map(v=>x(v.date)+','+y(v.weight)).join(' ')}"/>`;r.forEach(v=>h+=`<circle cx="${x(v.date)}" cy="${y(v.weight)}" r="3.5" fill="${c}"><title>${esc(a.name)} ${esc(v.date)} ${v.weight.toFixed(1)} g</title></circle>`)});dates.forEach((d,i)=>{if(dates.length<=5||i===0||i===dates.length-1||i%Math.ceil(dates.length/4)===0)h+=`<text x="${x(d)}" y="199" text-anchor="middle" fill="#aebdb0" font-size="10">${esc(d.slice(5))}</text>`});svg.innerHTML=h}
-$('graphFilter').onchange=e=>{graphFilter=e.target.value;renderChart()};$('recordAnimal').onchange=e=>recordAnimal=e.target.value;$('weightForm').onsubmit=e=>{e.preventDefault();let a=animal($('recordAnimal').value),date=$('measureDate').value,w=Number($('weight').value);if(!a||!date||!Number.isFinite(w)||w<=0||w>10000||date>today())return alert('날짜와 체중을 확인해 주세요.');let r=a.records.find(r=>r.date===date);if(r)r.weight=w;else a.records.push({date,weight:w});recordAnimal=a.id;persist();$('weight').value='';render();alert('체중 기록이 저장되었습니다.')};
+const KEY='reptile-log-v1',DAMAGED=KEY+'-damaged-',colors=['#83d5a0','#f1ba67','#94adff','#d7a3e5','#69c8cf'];
+const initial=[{id:'daegali',name:'대갈이',species:'크레스티드 게코',birth:'2026-06-02',records:[]},{id:'gyebok',name:'계볶이',species:'레오파드 게코',birth:'2026-07-14',records:[]},{id:'dwaeji',name:'돼지',species:'레오파드 게코',birth:'2026-06-22',records:[]}];
+let animals=initial,storageError='',expanded=null,recordsOpen=false,graphFilter='all',recordAnimal='',editId=null,adding=false,editing=null,autoDate='';
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const sort=a=>[...a.records].sort((x,y)=>x.date.localeCompare(y.date));
+const age=b=>{let d=new Date(b+'T00:00:00'),n=new Date();if(isNaN(d)||d>n)return null;let m=(n.getFullYear()-d.getFullYear())*12+n.getMonth()-d.getMonth();return Math.max(0,m-(n.getDate()<d.getDate()?1:0))};
+const animal=id=>animals.find(a=>a.id===id);
+const scrollTo=id=>$(id).scrollIntoView({behavior:'smooth',block:'start'});
+const count=list=>list.reduce((n,a)=>n+a.records.length,0);
+const lastDate=list=>list.flatMap(a=>a.records.map(r=>r.date)).sort().at(-1);
+const summary=list=>`${list.length}마리 · ${count(list)}건 · 마지막 측정일 ${lastDate(list)||'없음'}`;
+// data-* 값은 "개체ID|날짜". ID에 |가 있어도 되도록 마지막 |에서 자른다.
+const splitKey=k=>{let i=k.lastIndexOf('|');return [k.slice(0,i),k.slice(i+1)]};
+
+/* ---------- 안내와 확인 ---------- */
+let toastTimer;
+function toast(text){let t=$('toast');t.textContent=text;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
+function ask(text,yes,danger){
+  let d=$('dialog');
+  if(!d.showModal){if(yes)return Promise.resolve(confirm(text));alert(text);return Promise.resolve(true)}
+  $('dialogText').textContent=text;$('dialogYes').textContent=yes||'확인';$('dialogYes').className=danger?'danger':'';$('dialogNo').classList.toggle('hidden',!yes);
+  d.returnValue='';d.showModal();
+  return new Promise(done=>d.addEventListener('close',()=>done(d.returnValue==='yes'),{once:true}));
+}
+const say=text=>ask(text);
+$('dialogYes').onclick=()=>$('dialog').close('yes');
+$('dialogNo').onclick=()=>$('dialog').close('no');
+
+/* ---------- 저장소 ---------- */
+// 저장된 값을 읽을 때는 느슨하게, 백업을 불러올 때는 checkBackup으로 엄격하게 검사한다.
+const isDay=s=>/^\d{4}-\d{2}-\d{2}$/.test(s);
+const readable=list=>Array.isArray(list)&&list.every(a=>a&&typeof a.id==='string'&&typeof a.name==='string'&&typeof a.species==='string'&&isDay(a.birth)&&Array.isArray(a.records)&&a.records.every(r=>r&&isDay(r.date)&&Number.isFinite(r.weight)));
+// 최신 저장값을 animals에 반영한다. 덮어써도 안전하면 true.
+function load(){
+  let raw;
+  try{raw=localStorage.getItem(KEY)}catch{storageError='이 창에서는 브라우저 저장 공간을 사용할 수 없어 기록이 저장되지 않습니다.';return false}
+  storageError='';
+  if(raw===null)return true;
+  let list;try{list=JSON.parse(raw)}catch{}
+  if(readable(list)){animals=list;return true}
+  // 읽을 수 없는 원본은 덮어쓰지 않고 다른 키로 옮긴다. 옮기지 못하면 저장을 막는다.
+  try{localStorage.setItem(DAMAGED+Date.now(),raw);localStorage.removeItem(KEY);return true}
+  catch{storageError='저장된 기록을 읽을 수 없고 따로 보관할 공간도 없습니다. 원본을 지키기 위해 저장을 중단했습니다.';return false}
+}
+// 모든 변경은 여기를 거친다: 최신값 다시 읽기 → 사본 변경 → 저장 성공 시에만 화면에 반영.
+// change가 문자열을 돌려주면 그 내용을 안내하고 저장하지 않는다.
+function commit(change){
+  if(!load()){render();say('저장 실패: '+storageError);return false}
+  let next=JSON.parse(JSON.stringify(animals)),problem=change(next);
+  if(typeof problem==='string'){render();say(problem);return false}
+  try{localStorage.setItem(KEY,JSON.stringify(next))}catch{render();say('저장 실패: 브라우저 저장 공간을 확인해 주세요. 변경 내용은 저장되지 않았습니다.');return false}
+  animals=next;return true;
+}
+function damagedKeys(){try{return Object.keys(localStorage).filter(k=>k.startsWith(DAMAGED))}catch{return []}}
+function renderWarning(){
+  let keys=damagedKeys();
+  $('warning').classList.toggle('hidden',!storageError&&!keys.length);
+  $('warningText').textContent=storageError||'저장된 기록 중 읽을 수 없는 데이터가 있어 원본을 따로 보관했습니다. 원본을 내려받은 뒤 최근 백업을 불러와 주세요.';
+  $('warningActions').classList.toggle('hidden',!keys.length);
+}
+function download(text,name){
+  let url=URL.createObjectURL(new Blob([text],{type:'application/json'})),a=document.createElement('a');
+  a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
+  // iPhone은 내려받기를 한 번 더 확인하므로 주소를 바로 폐기하지 않는다.
+  setTimeout(()=>URL.revokeObjectURL(url),300000);
+}
+$('damagedDownload').onclick=()=>damagedKeys().forEach((k,i)=>download(localStorage.getItem(k),`reptile-log-damaged-${today()}-${i+1}.json`));
+$('damagedDelete').onclick=async()=>{if(await ask('따로 보관한 손상 원본을 삭제하시겠습니까? 되돌릴 수 없습니다.','삭제',true)){damagedKeys().forEach(k=>localStorage.removeItem(k));renderWarning()}};
+
+/* ---------- 화면 ---------- */
+function render(){
+  $('count').textContent=animals.length+'마리';
+  $('pets').innerHTML=animals.map(a=>{
+    let r=sort(a),last=r.at(-1),open=expanded===a.id,id=esc(a.id);
+    let rows=r.reverse().map(v=>`<div class="record"><div><b>${v.weight.toFixed(1)} g</b><div class="muted">${esc(v.date)}</div></div><div class="actions"><button class="secondary tiny" data-editrecord="${id}|${esc(v.date)}">수정</button><button class="danger tiny" data-delrecord="${id}|${esc(v.date)}">삭제</button></div></div>`).join('');
+    return `<article class="pet ${open?'open':''}"><button class="pethead" data-open="${id}" aria-expanded="${open}"><span><strong>${esc(a.name)}</strong><small>${esc(a.species)} · ${age(a.birth)??'—'}개월</small></span><span class="arrow">${open?'⌃':'›'}</span></button>${open?`<div class="detail"><div class="detailstats"><div><small>최근 체중</small><b>${last?last.weight.toFixed(1)+' g':'기록 없음'}</b></div><div><small>출생일</small><b>${esc(a.birth)}</b></div></div><div class="actions"><button class="secondary tiny" data-focus="${id}">개별 그래프</button><button class="secondary tiny" data-editanimal="${id}">정보 수정</button></div><details id="records" style="margin-top:12px" ${recordsOpen?'open':''}><summary>체중 기록 내역 (${r.length}건)</summary><div class="records">${rows||'<div class="empty">체중 기록이 없습니다.</div>'}</div></details></div>`:''}</article>`;
+  }).join('');
+  let each=(sel,fn)=>document.querySelectorAll(sel).forEach(b=>b.onclick=()=>fn(b));
+  if($('records'))$('records').ontoggle=e=>recordsOpen=e.target.open;
+  each('[data-open]',b=>{expanded=expanded===b.dataset.open?null:b.dataset.open;recordsOpen=false;render()});
+  each('[data-focus]',b=>{graphFilter=b.dataset.focus;render();scrollTo('chart')});
+  each('[data-editanimal]',b=>showEditor(b.dataset.editanimal));
+  each('[data-editrecord]',b=>startEdit(...splitKey(b.dataset.editrecord)));
+  each('[data-delrecord]',b=>deleteRecord(...splitKey(b.dataset.delrecord)));
+  $('stored').textContent='현재 기록: '+summary(animals);
+  renderWarning();renderControls();renderChart();
+}
+function renderControls(){
+  if(graphFilter!=='all'&&!animal(graphFilter))graphFilter='all';
+  // 선택한 개체가 사라졌으면 입력 중이던 체중이 다른 개체에 저장되지 않도록 비운다.
+  if(!animal(recordAnimal)){if(recordAnimal){editing=null;$('weight').value=''}recordAnimal=animals[0]?.id||''}
+  let options=animals.map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join('');
+  $('graphFilter').innerHTML=`<option value="all">전체 도마뱀 (${animals.length}마리)</option>`+options;$('graphFilter').value=graphFilter;
+  $('recordAnimal').innerHTML=options;$('recordAnimal').value=recordAnimal;
+  $('weightTitle').textContent=editing?`체중 기록 수정 · ${editing.date}`:'체중 기록';
+  $('weightSubmit').textContent=editing?'수정 저장':'체중 기록 저장';
+  $('cancelRecord').classList.toggle('hidden',!editing);
+}
+function renderChart(){
+  let shown=graphFilter==='all'?animals:animals.filter(a=>a.id===graphFilter),rows=shown.flatMap(a=>a.records),svg=$('chart'),color=a=>colors[animals.indexOf(a)%colors.length];
+  $('legend').innerHTML=shown.map(a=>`<span><i class="dot" style="background:${color(a)}"></i>${esc(a.name)}</span>`).join('');
+  let stat=(k,v)=>`<div class="stat"><small>${k}</small><b>${v}</b></div>`;
+  if(graphFilter==='all'){
+    $('stats').innerHTML=stat('관리 개체',animals.length+'마리')+stat('측정 기록',rows.length+'건')+stat('기록된 개체',shown.filter(a=>a.records.length).length+'마리');
+    $('growthNote').textContent='모든 개체의 실제 측정값을 한 그래프에 표시합니다. 종마다 성장 속도와 체중 범위가 다르므로 추세를 중심으로 확인하세요.';
+  }else{
+    let a=shown[0],r=sort(a),l=r.at(-1),p=r.at(-2);
+    $('stats').innerHTML=stat('최근 체중',l?l.weight.toFixed(1)+' g':'—')+stat('직전 대비',l&&p?(l.weight>p.weight?'+':'')+(l.weight-p.weight).toFixed(1)+' g':'—')+stat('현재 월령',(age(a.birth)??'—')+'개월');
+    $('growthNote').textContent=`${a.name} · ${a.species}. 월령별 적정 체중은 개체차가 크므로 검증되지 않은 정상 범위를 임의로 제시하지 않습니다.`;
+  }
+  // 가로축은 실제 날짜 간격에 비례한다.
+  let time=d=>Date.parse(d+'T00:00:00Z'),dates=[...new Set(rows.map(r=>r.date))].filter(d=>!isNaN(time(d))).sort();
+  if(!dates.length){svg.innerHTML='<text x="170" y="105" text-anchor="middle" fill="#aebdb0" font-size="13">체중을 기록하면 그래프가 표시됩니다.</text>';return}
+  let vals=rows.map(r=>r.weight),low=Math.max(0,Math.min(...vals)*.8),high=Math.max(...vals)*1.15+1,t0=time(dates[0]),t1=time(dates.at(-1));
+  let x=d=>t1===t0?185:45+(time(d)-t0)*280/(t1-t0),y=w=>175-(w-low)/(high-low)*145,h='';
+  for(let i=0;i<4;i++){let v=low+(high-low)*i/3,yy=y(v);h+=`<line x1="40" y1="${yy}" x2="330" y2="${yy}" stroke="#405a47" stroke-dasharray="3 4"/><text x="36" y="${yy+4}" text-anchor="end" fill="#aebdb0" font-size="10">${v.toFixed(high-low<10?1:0)}</text>`}
+  shown.forEach(a=>{
+    let r=sort(a).filter(v=>!isNaN(time(v.date))),c=color(a);
+    h+=`<polyline fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round" points="${r.map(v=>x(v.date)+','+y(v.weight)).join(' ')}"/>`;
+    r.forEach(v=>h+=`<circle cx="${x(v.date)}" cy="${y(v.weight)}" r="3.5" fill="${c}"><title>${esc(a.name)} ${esc(v.date)} ${v.weight.toFixed(1)} g</title></circle>`);
+  });
+  // 날짜 글자는 겹치지 않을 만큼 떨어진 것만 표시하고, 해가 바뀌면 연도도 표시한다.
+  let years=dates[0].slice(0,4)!==dates.at(-1).slice(0,4),gap=years?56:38,end=x(dates.at(-1)),prev=-Infinity;
+  dates.forEach((d,i)=>{let px=x(d),final=i===dates.length-1;if(!final&&(px-prev<gap||end-px<gap))return;prev=px;h+=`<text x="${final&&t1!==t0?336:px}" y="199" text-anchor="${final&&t1!==t0?'end':'middle'}" fill="#aebdb0" font-size="10">${esc(years?d.slice(2):d.slice(5))}</text>`});
+  svg.innerHTML=h;
+}
+
+/* ---------- 체중 기록 ---------- */
+function setToday(){autoDate=today();$('measureDate').value=autoDate}
+function startEdit(id,date){let r=animal(id)?.records.find(r=>r.date===date);if(!r)return;editing={id,date};recordAnimal=id;$('measureDate').value=date;$('weight').value=r.weight;render();scrollTo('weightForm')}
+function endEdit(){editing=null;$('weight').value='';setToday();render()}
+async function deleteRecord(id,date){if(!await ask(`${animal(id).name}의 ${date} 체중 기록을 삭제하시겠습니까?`,'삭제',true))return;if(commit(list=>{let a=list.find(a=>a.id===id);if(a)a.records=a.records.filter(r=>r.date!==date)})){if(editing?.id===id&&editing.date===date)endEdit();render();toast('기록을 삭제했습니다.')}}
+$('graphFilter').onchange=e=>{graphFilter=e.target.value;renderChart()};
+$('recordAnimal').onchange=e=>recordAnimal=e.target.value;
+$('cancelRecord').onclick=endEdit;
+$('weightForm').onsubmit=async e=>{
+  e.preventDefault();
+  let id=$('recordAnimal').value,date=$('measureDate').value,w=Number($('weight').value),from=editing;
+  if(!id)return say('먼저 개체를 추가해 주세요.');
+  if(!date||!Number.isFinite(w)||w<=0||w>10000||date>today())return say('날짜와 체중을 확인해 주세요.');
+  load();
+  let moved=from&&(from.id!==id||from.date!==date),hit=moved&&animal(id)?.records.find(r=>r.date===date);
+  if(hit&&!await ask(`${date}에 이미 ${hit.weight.toFixed(1)} g 기록이 있습니다. ${w.toFixed(1)} g으로 바꾸시겠습니까?`,'바꾸기',true))return;
+  let done=commit(list=>{
+    let a=list.find(a=>a.id===id);if(!a)return '저장 실패: 선택한 개체가 다른 창에서 삭제되었습니다.';
+    if(moved){let old=list.find(a=>a.id===from.id);if(old)old.records=old.records.filter(r=>r.date!==from.date)}
+    let r=a.records.find(r=>r.date===date);if(r)r.weight=w;else a.records.push({date,weight:w});
+  });
+  if(!done)return;
+  recordAnimal=id;
+  if(from)endEdit();else{$('weight').value='';render()}
+  toast(`${animal(id).name} · ${date} · ${w.toFixed(1)} g 저장되었습니다.`);
+};
+
+/* ---------- 개체 정보 ---------- */
 function showEditor(id){editId=id;adding=!id;let a=animal(id);$('editorTitle').textContent=adding?'새 개체 등록':`${a.name} · 정보 수정`;$('animalName').value=a?.name||'';$('species').value=a?.species||'';$('birth').value=a?.birth||'';$('deleteAnimal').classList.toggle('hidden',adding);$('editor').classList.remove('hidden');scrollTo('editor')}
-$('add').onclick=()=>showEditor(null);$('cancel').onclick=()=>$('editor').classList.add('hidden');$('animalForm').onsubmit=e=>{e.preventDefault();let name=$('animalName').value.trim(),species=$('species').value.trim(),birth=$('birth').value;if(!name||!species||!birth||birth>today())return alert('이름, 종류, 출생일을 확인해 주세요.');if(adding){let id='a-'+Date.now()+'-'+Math.random().toString(36).slice(2);animals.push({id,name,species,birth,records:[]});expanded=id;recordAnimal=id}else{let a=animal(editId);if(!a)return;a.name=name;a.species=species;a.birth=birth}persist();$('editor').classList.add('hidden');render()};$('deleteAnimal').onclick=()=>{let a=animal(editId);if(a&&confirm(`${a.name}와 모든 체중 기록을 삭제하시겠습니까?`)){animals=animals.filter(x=>x.id!==a.id);expanded=null;persist();$('editor').classList.add('hidden');render()}};
-$('export').onclick=()=>{let blob=new Blob([JSON.stringify({app:'reptile-log',version:1,animals},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='reptile-log-backup-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(d.app!=='reptile-log'||!Array.isArray(d.animals)||!d.animals.every(a=>typeof a.id==='string'&&typeof a.name==='string'&&typeof a.species==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(a.birth)&&Array.isArray(a.records)&&a.records.every(r=>/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&Number.isFinite(r.weight)&&r.weight>0)))throw Error('백업 형식 오류');if(confirm('기존 기록을 백업 데이터로 교체하시겠습니까?')){animals=d.animals;expanded=null;persist();render()}}catch(err){alert('불러오기 실패: '+err.message)}e.target.value=''};render();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+const hideEditor=()=>$('editor').classList.add('hidden');
+$('add').onclick=()=>showEditor(null);
+$('cancel').onclick=hideEditor;
+$('animalForm').onsubmit=e=>{
+  e.preventDefault();
+  let name=$('animalName').value.trim(),species=$('species').value.trim(),birth=$('birth').value;
+  if(!name||!species||!birth||birth>today())return say('이름, 종류, 출생일을 확인해 주세요.');
+  let id=adding?'a-'+Date.now()+'-'+Math.random().toString(36).slice(2):editId;
+  let done=commit(list=>{
+    if(adding){list.push({id,name,species,birth,records:[]});return}
+    let a=list.find(a=>a.id===id);if(!a)return '저장 실패: 이 개체가 다른 창에서 삭제되었습니다.';
+    Object.assign(a,{name,species,birth});
+  });
+  if(!done)return;
+  if(adding){expanded=id;if(!editing)recordAnimal=id}
+  hideEditor();render();toast(`${name} 정보를 저장했습니다.`);
+};
+$('deleteAnimal').onclick=async()=>{
+  let id=editId,a=animal(id);
+  if(!a||!await ask(`${a.name}와 체중 기록 ${a.records.length}건을 모두 삭제하시겠습니까?`,'삭제',true))return;
+  if(commit(list=>{let i=list.findIndex(x=>x.id===id);if(i>=0)list.splice(i,1)})){expanded=null;hideEditor();render();toast(`${a.name}을(를) 삭제했습니다.`)}
+};
+
+/* ---------- 백업 ---------- */
+function checkBackup(d){
+  if(d?.app!=='reptile-log'||!Array.isArray(d.animals))throw Error('도마뱀 기록 백업 파일이 아닙니다.');
+  if(d.version!==1)throw Error('지원하지 않는 백업 버전입니다.');
+  let realDay=s=>{let t=typeof s==='string'&&isDay(s)?new Date(s+'T00:00:00Z'):NaN;return !isNaN(t)&&t.toISOString().slice(0,10)===s},text=s=>typeof s==='string'&&s.trim(),ids=new Set;
+  d.animals.forEach((a,i)=>{
+    let who=text(a?.name)?a.name:`${i+1}번째 개체`;
+    if(!a||!text(a.id)||!text(a.name)||!text(a.species)||!realDay(a.birth)||!Array.isArray(a.records))throw Error(`${who}의 정보가 올바르지 않습니다.`);
+    if(ids.has(a.id))throw Error(`${who}의 개체 ID가 중복되었습니다.`);ids.add(a.id);
+    let days=new Set;
+    a.records.forEach(r=>{
+      if(!r||!realDay(r.date)||!Number.isFinite(r.weight)||r.weight<=0||r.weight>10000)throw Error(`${who}의 체중 기록(${r?.date??'날짜 없음'})이 올바르지 않습니다.`);
+      if(days.has(r.date))throw Error(`${who}의 ${r.date} 기록이 중복되었습니다.`);days.add(r.date);
+    });
+  });
+  return d.animals;
+}
+$('export').onclick=()=>{load();render();download(JSON.stringify({app:'reptile-log',version:1,animals},null,2),'reptile-log-backup-'+today()+'.json')};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{
+  let f=e.target.files[0];if(!f)return;
+  let list;
+  try{let text=await f.text(),d;try{d=JSON.parse(text)}catch{throw Error('파일 내용을 읽을 수 없습니다.')}list=checkBackup(d)}
+  catch(err){say('불러오기 실패: '+err.message+' 기존 기록은 그대로입니다.');return}
+  finally{e.target.value=''}
+  load();render();
+  let keep=new Set(list.flatMap(a=>a.records.map(r=>a.id+'|'+r.date))),lost=animals.flatMap(a=>a.records.filter(r=>!keep.has(a.id+'|'+r.date))).length;
+  let text=`기존 기록을 백업 데이터로 교체하시겠습니까?\n\n현재: ${summary(animals)}\n백업: ${summary(list)}`+(lost?`\n\n주의: 백업에 없는 현재 기록 ${lost}건이 사라집니다.`:'');
+  if(!await ask(text,'교체',true))return;
+  if(commit(next=>{next.splice(0,next.length,...list)})){expanded=null;hideEditor();endEdit();toast('백업을 불러왔습니다.')}
+};
+
+/* ---------- 시작과 다른 창 반영 ---------- */
+function refresh(){if(!document.hidden){load();if(!editing&&$('measureDate').value===autoDate)setToday();render()}}
+addEventListener('storage',e=>{if(e.key===KEY&&e.newValue!==null){load();render()}});
+document.addEventListener('visibilitychange',refresh);
+addEventListener('pageshow',e=>{if(e.persisted)refresh()});
+load();setToday();render();
+// 브라우저가 저장 공간을 임의로 비우지 않도록 요청한다(지원하는 브라우저만).
+navigator.storage?.persist?.().catch(()=>{});
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{});
 </script></body></html>
