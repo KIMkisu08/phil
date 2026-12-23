@@ -3,16 +3,18 @@
 header{padding:calc(22px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 22px calc(16px + env(safe-area-inset-left))}main{padding:18px calc(14px + env(safe-area-inset-right)) calc(75px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}
 .warning{background:#4a2f22;border:1px solid #a8683f;border-radius:12px;padding:13px;margin-bottom:16px;font-size:13px;line-height:1.6}.warning p{margin:0}.warning .actions{margin-top:10px}
 dialog{width:min(360px,calc(100vw - 32px));border:1px solid #46604d;border-radius:16px;padding:20px;background:#1b2920;color:#e9f0e9}dialog::backdrop{background:#000a}dialog p{margin:0 0 18px;white-space:pre-line;line-height:1.6;font-size:15px;overflow-wrap:anywhere}
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);padding:12px 16px;border-radius:12px;background:#e9f0e9;color:#102218;font-size:14px;font-weight:700;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}.toast.show{opacity:1;visibility:visible}
-</style></head><body><header><div><h1>REPTILE LOG</h1><p>도마뱀 성장 기록장</p></div></header><main><div id="warning" class="warning hidden" role="alert"><p id="warningText"></p><div id="warningActions" class="actions"><button class="secondary tiny" id="damagedDownload">원본 내려받기</button><button class="danger tiny" id="damagedDelete">보관본 삭제</button></div></div><div class="topline"><h2>내 도마뱀 <span class="muted" id="count"></span></h2><button id="add" class="secondary tiny">+ 개체 추가</button></div><div class="pets" id="pets"></div>
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);padding:12px 16px;border-radius:12px;background:#e9f0e9;color:#102218;font-size:14px;font-weight:700;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}.toast.show{opacity:1;visibility:visible}.toast button{margin-left:12px;padding:7px 11px;font-size:13px;background:#1f5a38;color:#fff}
+.reminder{background:#253a2d;border:1px solid #83d5a0;border-radius:12px;padding:13px;margin-bottom:16px;font-size:14px;line-height:1.6}.reminder p{margin:0 0 10px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.recordnote{font-size:13px;line-height:1.5;margin-top:4px;color:#dbe8dc;overflow-wrap:anywhere}.record>div:first-child{min-width:0}.record .actions{flex-shrink:0}.undo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;font-size:13px;color:#c0cfc2}.undo span{min-width:0;overflow-wrap:anywhere}.undo button{flex-shrink:0}
+</style></head><body><header><div><h1>REPTILE LOG</h1><p>도마뱀 성장 기록장</p></div></header><main><div id="warning" class="warning hidden" role="alert"><p id="warningText"></p><div id="warningActions" class="actions"><button class="secondary tiny" id="damagedDownload">원본 내려받기</button><button class="danger tiny" id="damagedDelete">보관본 삭제</button></div></div><div id="reminder" class="reminder hidden"><p id="reminderText"></p><div class="actions"><button class="tiny" id="reminderBackup">지금 백업</button><button class="secondary tiny" id="reminderLater">나중에</button></div></div><div class="topline"><h2>내 도마뱀 <span class="muted" id="count"></span></h2><button id="add" class="secondary tiny">+ 개체 추가</button></div><div class="pets" id="pets"></div>
 <section class="panel"><h2>성장 그래프</h2><div class="field"><label for="graphFilter">표시할 개체</label><select id="graphFilter"></select></div><div id="stats" class="stats"></div><svg class="chart" id="chart" viewBox="0 0 340 210" aria-label="체중 성장 그래프"></svg><div id="legend" class="legend"></div><div id="growthNote" class="note"></div></section>
-<section class="panel"><h2 id="weightTitle">체중 기록</h2><form id="weightForm" class="stack"><div class="field"><label for="recordAnimal">측정 개체</label><select id="recordAnimal" required></select></div><div class="field"><label for="measureDate">측정일</label><input id="measureDate" type="date" required></div><div class="field"><label for="weight">체중 (g)</label><input id="weight" type="number" min="0.1" max="10000" step="0.1" inputmode="decimal" placeholder="예: 36.5" required></div><div class="actions"><button type="submit" id="weightSubmit">체중 기록 저장</button><button type="button" class="secondary hidden" id="cancelRecord">수정 취소</button></div></form><p class="muted">같은 날짜에 다시 입력하면 기존 기록이 수정됩니다.</p></section>
+<section class="panel"><h2 id="weightTitle">체중 기록</h2><form id="weightForm" class="stack"><div class="field"><label for="recordAnimal">측정 개체</label><select id="recordAnimal" required></select></div><div class="field"><label for="measureDate">측정일</label><input id="measureDate" type="date" required></div><div class="field"><label for="weight">체중 (g)</label><input id="weight" type="number" min="0.1" max="10000" step="0.1" inputmode="decimal" placeholder="예: 36.5" required></div><div class="field"><label for="note">메모 (선택)</label><input id="note" maxlength="200" autocomplete="off" placeholder="예: 탈피 직후, 귀뚜라미 5마리"><div class="chips" id="noteChips"></div></div><div class="actions"><button type="submit" id="weightSubmit">체중 기록 저장</button><button type="button" class="secondary hidden" id="cancelRecord">수정 취소</button></div></form><p class="muted">같은 날짜에 다시 입력하면 기존 기록이 수정됩니다. 이때 메모를 비워 두면 기존 메모는 남습니다.</p></section>
 <section class="panel hidden" id="editor"><h2 id="editorTitle">개체 정보 수정</h2><form id="animalForm" class="stack"><div class="field"><label for="animalName">이름</label><input id="animalName" required maxlength="40"></div><div class="field"><label for="species">종류</label><input id="species" list="speciesOptions" required maxlength="80"><datalist id="speciesOptions"><option value="크레스티드 게코"><option value="레오파드 게코"></datalist></div><div class="field"><label for="birth">출생일</label><input id="birth" type="date" required></div><div class="actions"><button type="submit">저장</button><button type="button" class="secondary" id="cancel">취소</button></div><button type="button" id="deleteAnimal" class="danger hidden">개체 삭제</button></form></section>
-<div class="backup"><button class="secondary" id="export">백업 내려받기</button><button class="secondary" id="importBtn">백업 불러오기</button><input type="file" id="importFile" accept=".json,application/json" hidden></div><p class="muted" id="stored"></p><p class="foot">기록은 이 기기의 브라우저에 저장됩니다. Safari와 홈 화면에 추가한 앱은 저장 공간이 서로 달라 기록이 공유되지 않으며, Safari에서만 쓰면 오래 열지 않았을 때 기록이 지워질 수 있습니다. 한 곳에서만 사용하고 정기적으로 백업해 주세요. 적정 체중은 월령만으로 정상 여부를 판정할 수 없어 임의의 수치를 표시하지 않습니다.</p></main><dialog id="dialog" aria-labelledby="dialogText"><p id="dialogText"></p><div class="actions"><button type="button" class="secondary" id="dialogNo">취소</button><button type="button" id="dialogYes">확인</button></div></dialog><div id="toast" class="toast" role="status"></div>
+<div class="backup"><button class="secondary hidden" id="share">백업 공유</button><button class="secondary" id="export">백업 내려받기</button><button class="secondary" id="importBtn">백업 불러오기</button><input type="file" id="importFile" accept=".json,application/json" hidden></div><div class="undo hidden" id="undo"><span id="undoText"></span><button class="secondary tiny" id="undoButton">되돌리기</button></div><p class="muted" id="stored" style="white-space:pre-line"></p><p class="foot">기록은 이 기기의 브라우저에 저장됩니다. Safari와 홈 화면에 추가한 앱은 저장 공간이 서로 달라 기록이 공유되지 않으며, Safari에서만 쓰면 오래 열지 않았을 때 기록이 지워질 수 있습니다. 한 곳에서만 사용하고 정기적으로 백업해 주세요. 적정 체중은 월령만으로 정상 여부를 판정할 수 없어 임의의 수치를 표시하지 않습니다.</p></main><dialog id="dialog" aria-labelledby="dialogText"><p id="dialogText"></p><div class="actions"><button type="button" class="secondary" id="dialogNo">취소</button><button type="button" id="dialogYes">확인</button></div></dialog><div id="toast" class="toast" role="status"></div>
 <script>
-const KEY='reptile-log-v1',DAMAGED=KEY+'-damaged-',colors=['#83d5a0','#f1ba67','#94adff','#d7a3e5','#69c8cf'];
+const KEY='reptile-log-v1',DAMAGED=KEY+'-damaged-',META=KEY+'-meta',UNDO=KEY+'-undo',DAY=86400000,NOTES=['탈피','거식','산란','급여'],colors=['#83d5a0','#f1ba67','#94adff','#d7a3e5','#69c8cf'];
 const initial=[{id:'daegali',name:'대갈이',species:'크레스티드 게코',birth:'2026-06-02',records:[]},{id:'gyebok',name:'계볶이',species:'레오파드 게코',birth:'2026-07-14',records:[]},{id:'dwaeji',name:'돼지',species:'레오파드 게코',birth:'2026-06-22',records:[]}];
-let animals=initial,storageError='',expanded=null,recordsOpen=false,graphFilter='all',recordAnimal='',editId=null,adding=false,editing=null,autoDate='';
+let animals=initial,storageError='',expanded=null,recordsOpen=false,graphFilter='all',recordAnimal='',editId=null,adding=false,editing=null,autoDate='',reminderHidden=false,undoMemory=null;
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -29,7 +31,11 @@ const splitKey=k=>{let i=k.lastIndexOf('|');return [k.slice(0,i),k.slice(i+1)]};
 
 /* ---------- 안내와 확인 ---------- */
 let toastTimer;
-function toast(text){let t=$('toast');t.textContent=text;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
+function toast(text,action){
+  let t=$('toast');t.textContent=text;
+  if(action){let b=document.createElement('button');b.textContent='되돌리기';b.onclick=()=>{t.classList.remove('show');action()};t.append(b)}
+  t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),action?8000:2600);
+}
 function ask(text,yes,danger){
   let d=$('dialog');
   if(!d.showModal){if(yes)return Promise.resolve(confirm(text));alert(text);return Promise.resolve(true)}
@@ -44,7 +50,7 @@ $('dialogNo').onclick=()=>$('dialog').close('no');
 /* ---------- 저장소 ---------- */
 // 저장된 값을 읽을 때는 느슨하게, 백업을 불러올 때는 checkBackup으로 엄격하게 검사한다.
 const isDay=s=>/^\d{4}-\d{2}-\d{2}$/.test(s);
-const readable=list=>Array.isArray(list)&&list.every(a=>a&&typeof a.id==='string'&&typeof a.name==='string'&&typeof a.species==='string'&&isDay(a.birth)&&Array.isArray(a.records)&&a.records.every(r=>r&&isDay(r.date)&&Number.isFinite(r.weight)));
+const readable=list=>Array.isArray(list)&&list.every(a=>a&&typeof a.id==='string'&&typeof a.name==='string'&&typeof a.species==='string'&&isDay(a.birth)&&Array.isArray(a.records)&&a.records.every(r=>r&&isDay(r.date)&&Number.isFinite(r.weight)&&(r.note===undefined||typeof r.note==='string')));
 // 최신 저장값을 animals에 반영한다. 덮어써도 안전하면 true.
 function load(){
   let raw;
@@ -64,8 +70,13 @@ function commit(change){
   let next=JSON.parse(JSON.stringify(animals)),problem=change(next);
   if(typeof problem==='string'){render();say(problem);return false}
   try{localStorage.setItem(KEY,JSON.stringify(next))}catch{render();say('저장 실패: 브라우저 저장 공간을 확인해 주세요. 변경 내용은 저장되지 않았습니다.');return false}
-  animals=next;return true;
+  let changes=meta().changes+1;
+  animals=next;writeMeta({changes});return true;
 }
+// 마지막 백업 시각(at)과 그 뒤 바뀐 횟수(changes). 처음 쓰는 기기에서는 이미 있는 기록 수를 변경으로 본다.
+function readJSON(key){try{return JSON.parse(localStorage.getItem(key))}catch{return null}}
+function meta(){let m=readJSON(META);return {at:Number.isFinite(m?.at)?m.at:null,changes:Number.isInteger(m?.changes)&&m.changes>=0?m.changes:count(animals)}}
+function writeMeta(change){try{localStorage.setItem(META,JSON.stringify({...meta(),...change}))}catch{}}
 function damagedKeys(){try{return Object.keys(localStorage).filter(k=>k.startsWith(DAMAGED))}catch{return []}}
 function renderWarning(){
   let keys=damagedKeys();
@@ -73,7 +84,7 @@ function renderWarning(){
   $('warningText').textContent=storageError||'저장된 기록 중 읽을 수 없는 데이터가 있어 원본을 따로 보관했습니다. 원본을 내려받은 뒤 최근 백업을 불러와 주세요.';
   $('warningActions').classList.toggle('hidden',!keys.length);
 }
-function download(text,name){
+async function download(text,name){
   let url=URL.createObjectURL(new Blob([text],{type:'application/json'})),a=document.createElement('a');
   a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
   // iPhone은 내려받기를 한 번 더 확인하므로 주소를 바로 폐기하지 않는다.
@@ -87,7 +98,7 @@ function render(){
   $('count').textContent=animals.length+'마리';
   $('pets').innerHTML=animals.map(a=>{
     let r=sort(a),last=r.at(-1),open=expanded===a.id,id=esc(a.id);
-    let rows=r.reverse().map(v=>`<div class="record"><div><b>${v.weight.toFixed(1)} g</b><div class="muted">${esc(v.date)}</div></div><div class="actions"><button class="secondary tiny" data-editrecord="${id}|${esc(v.date)}">수정</button><button class="danger tiny" data-delrecord="${id}|${esc(v.date)}">삭제</button></div></div>`).join('');
+    let rows=r.reverse().map(v=>`<div class="record"><div><b>${v.weight.toFixed(1)} g</b><div class="muted">${esc(v.date)}</div>${v.note?`<div class="recordnote">${esc(v.note)}</div>`:''}</div><div class="actions"><button class="secondary tiny" data-editrecord="${id}|${esc(v.date)}">수정</button><button class="danger tiny" data-delrecord="${id}|${esc(v.date)}">삭제</button></div></div>`).join('');
     return `<article class="pet ${open?'open':''}"><button class="pethead" data-open="${id}" aria-expanded="${open}"><span><strong>${esc(a.name)}</strong><small>${esc(a.species)} · ${age(a.birth)??'—'}개월</small></span><span class="arrow">${open?'⌃':'›'}</span></button>${open?`<div class="detail"><div class="detailstats"><div><small>최근 체중</small><b>${last?last.weight.toFixed(1)+' g':'기록 없음'}</b></div><div><small>출생일</small><b>${esc(a.birth)}</b></div></div><div class="actions"><button class="secondary tiny" data-focus="${id}">개별 그래프</button><button class="secondary tiny" data-editanimal="${id}">정보 수정</button></div><details id="records" style="margin-top:12px" ${recordsOpen?'open':''}><summary>체중 기록 내역 (${r.length}건)</summary><div class="records">${rows||'<div class="empty">체중 기록이 없습니다.</div>'}</div></details></div>`:''}</article>`;
   }).join('');
   let each=(sel,fn)=>document.querySelectorAll(sel).forEach(b=>b.onclick=()=>fn(b));
@@ -98,12 +109,12 @@ function render(){
   each('[data-editrecord]',b=>startEdit(...splitKey(b.dataset.editrecord)));
   each('[data-delrecord]',b=>deleteRecord(...splitKey(b.dataset.delrecord)));
   $('stored').textContent='현재 기록: '+summary(animals);
-  renderWarning();renderControls();renderChart();
+  renderReminder();renderUndo();renderWarning();renderControls();renderChart();
 }
 function renderControls(){
   if(graphFilter!=='all'&&!animal(graphFilter))graphFilter='all';
   // 선택한 개체가 사라졌으면 입력 중이던 체중이 다른 개체에 저장되지 않도록 비운다.
-  if(!animal(recordAnimal)){if(recordAnimal){editing=null;$('weight').value=''}recordAnimal=animals[0]?.id||''}
+  if(!animal(recordAnimal)){if(recordAnimal){editing=null;$('weight').value='';$('note').value=''}recordAnimal=animals[0]?.id||''}
   let options=animals.map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join('');
   $('graphFilter').innerHTML=`<option value="all">전체 도마뱀 (${animals.length}마리)</option>`+options;$('graphFilter').value=graphFilter;
   $('recordAnimal').innerHTML=options;$('recordAnimal').value=recordAnimal;
@@ -132,7 +143,7 @@ function renderChart(){
   shown.forEach(a=>{
     let r=sort(a).filter(v=>!isNaN(time(v.date))),c=color(a);
     h+=`<polyline fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round" points="${r.map(v=>x(v.date)+','+y(v.weight)).join(' ')}"/>`;
-    r.forEach(v=>h+=`<circle cx="${x(v.date)}" cy="${y(v.weight)}" r="3.5" fill="${c}"><title>${esc(a.name)} ${esc(v.date)} ${v.weight.toFixed(1)} g</title></circle>`);
+    r.forEach(v=>h+=`<circle cx="${x(v.date)}" cy="${y(v.weight)}" r="3.5" fill="${c}"><title>${esc(a.name)} ${esc(v.date)} ${v.weight.toFixed(1)} g${v.note?' · '+esc(v.note):''}</title></circle>`);
   });
   // 날짜 글자는 겹치지 않을 만큼 떨어진 것만 표시하고, 해가 바뀌면 연도도 표시한다.
   let years=dates[0].slice(0,4)!==dates.at(-1).slice(0,4),gap=years?56:38,end=x(dates.at(-1)),prev=-Infinity;
@@ -142,15 +153,22 @@ function renderChart(){
 
 /* ---------- 체중 기록 ---------- */
 function setToday(){autoDate=today();$('measureDate').value=autoDate}
-function startEdit(id,date){let r=animal(id)?.records.find(r=>r.date===date);if(!r)return;editing={id,date};recordAnimal=id;$('measureDate').value=date;$('weight').value=r.weight;render();scrollTo('weightForm')}
-function endEdit(){editing=null;$('weight').value='';setToday();render()}
-async function deleteRecord(id,date){if(!await ask(`${animal(id).name}의 ${date} 체중 기록을 삭제하시겠습니까?`,'삭제',true))return;if(commit(list=>{let a=list.find(a=>a.id===id);if(a)a.records=a.records.filter(r=>r.date!==date)})){if(editing?.id===id&&editing.date===date)endEdit();render();toast('기록을 삭제했습니다.')}}
+function startEdit(id,date){let r=animal(id)?.records.find(r=>r.date===date);if(!r)return;editing={id,date};recordAnimal=id;$('measureDate').value=date;$('weight').value=r.weight;$('note').value=r.note||'';render();scrollTo('weightForm')}
+function endEdit(){editing=null;$('weight').value='';$('note').value='';setToday();render()}
+async function deleteRecord(id,date){
+  if(!await ask(`${animal(id).name}의 ${date} 체중 기록을 삭제하시겠습니까?`,'삭제',true))return;
+  let gone,name;
+  if(!commit(list=>{let a=list.find(a=>a.id===id);gone=a?.records.find(r=>r.date===date);if(!gone)return '이 기록은 이미 삭제되었습니다.';name=a.name;a.records=a.records.filter(r=>r!==gone)}))return;
+  if(editing?.id===id&&editing.date===date)endEdit();
+  offerUndo({type:'record',id,record:gone,label:`${name} ${date} 기록 삭제`},'기록을 삭제했습니다.');
+}
+NOTES.forEach(word=>{let b=document.createElement('button');b.type='button';b.className='secondary tiny';b.textContent='+ '+word;b.onclick=()=>{let n=$('note'),v=n.value.trim();if(v.split(/,\s*/).includes(word))return;v=v?v+', '+word:word;if(v.length<=200)n.value=v};$('noteChips').append(b)});
 $('graphFilter').onchange=e=>{graphFilter=e.target.value;renderChart()};
 $('recordAnimal').onchange=e=>recordAnimal=e.target.value;
 $('cancelRecord').onclick=endEdit;
 $('weightForm').onsubmit=async e=>{
   e.preventDefault();
-  let id=$('recordAnimal').value,date=$('measureDate').value,w=Number($('weight').value),from=editing;
+  let id=$('recordAnimal').value,date=$('measureDate').value,w=Number($('weight').value),note=$('note').value.trim(),from=editing;
   if(!id)return say('먼저 개체를 추가해 주세요.');
   if(!date||!Number.isFinite(w)||w<=0||w>10000||date>today())return say('날짜와 체중을 확인해 주세요.');
   load();
@@ -159,11 +177,12 @@ $('weightForm').onsubmit=async e=>{
   let done=commit(list=>{
     let a=list.find(a=>a.id===id);if(!a)return '저장 실패: 선택한 개체가 다른 창에서 삭제되었습니다.';
     if(moved){let old=list.find(a=>a.id===from.id);if(old)old.records=old.records.filter(r=>r.date!==from.date)}
-    let r=a.records.find(r=>r.date===date);if(r)r.weight=w;else a.records.push({date,weight:w});
+    let r=a.records.find(r=>r.date===date);if(r)r.weight=w;else a.records.push(r={date,weight:w});
+    if(note)r.note=note;else if(from)delete r.note;
   });
   if(!done)return;
   recordAnimal=id;
-  if(from)endEdit();else{$('weight').value='';render()}
+  if(from)endEdit();else{$('weight').value='';$('note').value='';render()}
   toast(`${animal(id).name} · ${date} · ${w.toFixed(1)} g 저장되었습니다.`);
 };
 
@@ -189,7 +208,9 @@ $('animalForm').onsubmit=e=>{
 $('deleteAnimal').onclick=async()=>{
   let id=editId,a=animal(id);
   if(!a||!await ask(`${a.name}와 체중 기록 ${a.records.length}건을 모두 삭제하시겠습니까?`,'삭제',true))return;
-  if(commit(list=>{let i=list.findIndex(x=>x.id===id);if(i>=0)list.splice(i,1)})){expanded=null;hideEditor();render();toast(`${a.name}을(를) 삭제했습니다.`)}
+  let gone,index;
+  if(!commit(list=>{index=list.findIndex(x=>x.id===id);if(index<0)return '이 개체는 이미 삭제되었습니다.';[gone]=list.splice(index,1)}))return;
+  expanded=null;hideEditor();offerUndo({type:'animal',animal:gone,index,label:`${gone.name} 삭제`},`${gone.name} 정보를 삭제했습니다.`);
 };
 
 /* ---------- 백업 ---------- */
@@ -203,13 +224,73 @@ function checkBackup(d){
     if(ids.has(a.id))throw Error(`${who}의 개체 ID가 중복되었습니다.`);ids.add(a.id);
     let days=new Set;
     a.records.forEach(r=>{
-      if(!r||!realDay(r.date)||!Number.isFinite(r.weight)||r.weight<=0||r.weight>10000)throw Error(`${who}의 체중 기록(${r?.date??'날짜 없음'})이 올바르지 않습니다.`);
+      if(!r||!realDay(r.date)||!Number.isFinite(r.weight)||r.weight<=0||r.weight>10000||(r.note!==undefined&&typeof r.note!=='string'))throw Error(`${who}의 체중 기록(${r?.date??'날짜 없음'})이 올바르지 않습니다.`);
       if(days.has(r.date))throw Error(`${who}의 ${r.date} 기록이 중복되었습니다.`);days.add(r.date);
     });
   });
   return d.animals;
 }
-$('export').onclick=()=>{load();render();download(JSON.stringify({app:'reptile-log',version:1,animals},null,2),'reptile-log-backup-'+today()+'.json')};
+const backupText=()=>JSON.stringify({app:'reptile-log',version:1,animals},null,2),backupName=()=>'reptile-log-backup-'+today()+'.json';
+// 백업하는 사이 다른 창에서 바뀐 횟수는 남겨 둔다.
+function backedUp(included){writeMeta({at:Date.now(),changes:Math.max(0,meta().changes-included)});render();toast('백업한 날짜를 기록했습니다.')}
+async function exportBackup(){
+  load();render();
+  let included=meta().changes;
+  if(await download(backupText(),backupName())===false)return;
+  // 내려받기는 성공 여부를 알 수 없으므로 직접 확인받은 경우에만 백업한 것으로 본다.
+  if(await ask('백업 파일이 저장되었습니까?\n\n내려받은 파일을 확인한 뒤 눌러 주세요.','저장됨'))backedUp(included);
+}
+$('export').onclick=exportBackup;
+const backupFile=()=>new File([backupText()],backupName(),{type:'application/json'});
+const canShare=(()=>{try{return !!navigator.share&&navigator.canShare({files:[backupFile()]})}catch{return false}})();
+async function shareBackup(){
+  load();render();
+  let included=meta().changes;
+  try{await navigator.share({files:[backupFile()]})}
+  catch(err){if(err.name!=='AbortError')say('공유하지 못했습니다. 백업 내려받기를 사용해 주세요.');return}
+  backedUp(included);
+}
+$('share').classList.toggle('hidden',!canShare);
+$('share').onclick=shareBackup;
+$('reminderBackup').onclick=()=>canShare?shareBackup():exportBackup();
+$('reminderLater').onclick=()=>{reminderHidden=true;render()};
+// 백업한 적이 없거나, 바뀐 내용이 있는 채로 2주가 지났거나, 10번 이상 바뀌면 알린다.
+function renderReminder(){
+  let m=meta(),days=m.at===null?null:Math.max(0,Math.floor((Date.now()-m.at)/DAY));
+  let due=m.changes>0&&count(animals)>0&&(days===null||days>=14||m.changes>=10);
+  $('reminder').classList.toggle('hidden',!due||reminderHidden);
+  $('reminderText').textContent=days===null?'아직 백업한 적이 없습니다. 이 기기의 기록이 지워지면 되살릴 수 없습니다.':`마지막 백업 후 ${days}일이 지났고 변경 ${m.changes}건이 백업되지 않았습니다.`;
+  let d=m.at===null?null:new Date(m.at);
+  $('stored').textContent+=`\n마지막 백업: ${d?`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`:'없음'}${d&&m.changes?` · 이후 변경 ${m.changes}건`:''}`;
+}
+
+/* ---------- 되돌리기 ---------- */
+// 마지막 삭제·불러오기 한 번을 7일 동안 되돌릴 수 있다. 저장 공간이 부족하면 이 창에서만 보관한다.
+function offerUndo(entry,text){
+  undoMemory={...entry,at:Date.now()};
+  try{localStorage.removeItem(UNDO);localStorage.setItem(UNDO,JSON.stringify(undoMemory));undoMemory=null}catch{}
+  render();toast(text,undo);
+}
+function clearUndo(){undoMemory=null;try{localStorage.removeItem(UNDO)}catch{}}
+function pendingUndo(){let u=undoMemory||readJSON(UNDO);return u&&Date.now()-u.at<7*DAY?u:null}
+function renderUndo(){let u=pendingUndo();$('undo').classList.toggle('hidden',!u);$('undoText').textContent=u?u.label:''}
+async function undo(){
+  let u=pendingUndo();if(!u)return;
+  load();
+  if(u.type==='import'&&JSON.stringify(animals)!==u.after&&!await ask('백업을 불러온 뒤 바뀐 내용도 함께 사라집니다. 불러오기 전 상태로 되돌리시겠습니까?','되돌리기',true))return;
+  let done=commit(list=>{
+    if(u.type==='import'){list.splice(0,list.length,...u.animals);return}
+    if(u.type==='animal'){if(list.some(a=>a.id===u.animal.id))return '같은 개체가 이미 있어 되돌릴 수 없습니다.';list.splice(u.index,0,u.animal);return}
+    let a=list.find(a=>a.id===u.id);
+    if(!a)return '이 기록의 개체가 없어 되돌릴 수 없습니다.';
+    if(a.records.some(r=>r.date===u.record.date))return `${u.record.date}에 새 기록이 있어 되돌릴 수 없습니다. 새 기록은 그대로입니다.`;
+    a.records.push(u.record);
+  });
+  if(!done)return;
+  if(u.type==='import'){writeMeta({changes:u.changes+1});endEdit()}
+  clearUndo();hideEditor();render();toast('되돌렸습니다.');
+}
+$('undoButton').onclick=undo;
 $('importBtn').onclick=()=>$('importFile').click();
 $('importFile').onchange=async e=>{
   let f=e.target.files[0];if(!f)return;
@@ -221,12 +302,15 @@ $('importFile').onchange=async e=>{
   let keep=new Set(list.flatMap(a=>a.records.map(r=>a.id+'|'+r.date))),lost=animals.flatMap(a=>a.records.filter(r=>!keep.has(a.id+'|'+r.date))).length;
   let text=`기존 기록을 백업 데이터로 교체하시겠습니까?\n\n현재: ${summary(animals)}\n백업: ${summary(list)}`+(lost?`\n\n주의: 백업에 없는 현재 기록 ${lost}건이 사라집니다.`:'');
   if(!await ask(text,'교체',true))return;
-  if(commit(next=>{next.splice(0,next.length,...list)})){expanded=null;hideEditor();endEdit();toast('백업을 불러왔습니다.')}
+  let before,changes;
+  if(!commit(next=>{before=JSON.parse(JSON.stringify(next));changes=meta().changes;next.splice(0,next.length,...list)}))return;
+  writeMeta({changes:0});expanded=null;hideEditor();endEdit();
+  offerUndo({type:'import',animals:before,changes,after:JSON.stringify(animals),label:'백업 불러오기'},'백업을 불러왔습니다.');
 };
 
 /* ---------- 시작과 다른 창 반영 ---------- */
 function refresh(){if(!document.hidden){load();if(!editing&&$('measureDate').value===autoDate)setToday();render()}}
-addEventListener('storage',e=>{if(e.key===KEY&&e.newValue!==null){load();render()}});
+addEventListener('storage',e=>{if((e.key===KEY&&e.newValue!==null)||e.key===META||e.key===UNDO){load();render()}});
 document.addEventListener('visibilitychange',refresh);
 addEventListener('pageshow',e=>{if(e.persisted)refresh()});
 load();setToday();render();

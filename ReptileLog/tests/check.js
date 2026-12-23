@@ -123,6 +123,49 @@ const backup = animals => ({ app: 'reptile-log', version: 1, animals });
   await test('개별 보기 직전 대비, 기록 없음', async t => { const p = await t.open([pet('a', [rec('2026-08-09', 32.4), rec('2026-08-01', 30)]), pet('b')]); await p.selectOption('#graphFilter', 'a'); t.ok((await p.textContent('#stats')).includes('+2.4 g'), '변화량'); await p.selectOption('#graphFilter', 'b'); t.ok((await p.textContent('#chart')).includes('기록하면'), '빈 그래프'); });
   await test('320px에서 가로 넘침 없음', async t => { const p = await t.open(seed); await p.click('#add'); t.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll('input[type=date]')].every(e => { const a = e.getBoundingClientRect(), b = e.closest('.panel').getBoundingClientRect(); return a.right <= b.right && a.left >= b.left; })), '넘침'); });
   await test('백업 버튼이 찌그러지지 않음', async t => { const p = await t.open(); t.ok(!await p.isVisible('#importFile'), '숨겨야 할 파일 선택칸이 보임'); t.ok((await p.locator('#export').boundingBox()).height < 60, '버튼이 세로로 늘어남'); });
+  const meta = p => p.evaluate(k => JSON.parse(localStorage.getItem(k + '-meta')), KEY);
+  await test('메모: 추가·재입력 시 유지·수정으로 지우기·HTML 안전', async t => {
+    const p = await t.open([pet('a')]); await p.fill('#note', '<img src=x onerror=alert(1)>'); await p.click('#noteChips button >> nth=0'); await p.click('#noteChips button >> nth=0'); await t.save(p, 30, '2026-08-01');
+    const n = '<img src=x onerror=alert(1)>, 탈피'; t.ok((await t.data(p))[0].records[0].note === n, '메모 저장'); t.ok(await p.inputValue('#note') === '', '메모칸이 안 비워짐');
+    await t.save(p, 31, '2026-08-01'); t.ok((await t.data(p))[0].records[0].note === n, '재입력 때 메모가 사라짐');
+    await t.edit(p, 'a', '2026-08-01'); t.ok(await p.textContent('.recordnote') === n && !await p.locator('.recordnote img').count(), '메모 표시'); t.ok(await p.inputValue('#note') === n, '수정칸');
+    await p.fill('#note', ''); await p.click('#weightSubmit'); await p.waitForTimeout(100); t.ok(eq((await t.data(p))[0].records, [rec('2026-08-01', 31)]), '메모가 안 지워짐');
+  });
+  await test('메모가 든 백업 복원, 잘못된 메모 거부', async t => {
+    const p = await t.open([pet('a')]), g = [pet('a', [{ ...rec('2026-08-01', 30), note: '산란' }])]; await t.imp(p, backup(g)); t.ok(eq(await t.data(p), g), '메모 복원');
+    await t.imp(p, backup([pet('a', [{ ...rec('2026-08-01', 30), note: 5 }])])); t.ok(eq(await t.data(p), g), '잘못된 메모 허용');
+  });
+  await test('백업 알림: 처음·저장 확인·10건 변경·2주 경과', async t => {
+    const p = await t.open([pet('a', [rec('2026-08-01', 30)])]); const shown = () => p.isVisible('#reminder'); t.ok(await shown(), '백업한 적 없는데 알림 없음');
+    t.answer = false; await Promise.all([p.waitForEvent('download'), p.click('#reminderBackup')]); await p.waitForTimeout(150); t.ok(await shown(), '저장 확인 전에 알림이 사라짐');
+    t.answer = true; await Promise.all([p.waitForEvent('download'), p.click('#export')]); await p.waitForTimeout(150); t.ok(!await shown() && (await meta(p)).changes === 0, '백업 후에도 알림');
+    await t.save(p, 31, '2026-08-02'); t.ok(!await shown(), '1건 변경에 바로 알림');
+    const seed = v => p.evaluate(([k, v]) => localStorage.setItem(k + '-meta', JSON.stringify(v)), [KEY, v]);
+    await seed({ at: Date.now() - 15 * 864e5, changes: 1 }); await p.reload(); t.ok(await shown() && (await p.textContent('#reminderText')).includes('15일'), '2주 알림 없음');
+    await seed({ at: Date.now() - 15 * 864e5, changes: 0 }); await p.reload(); t.ok(!await shown(), '변경이 없는데 알림');
+    await seed({ at: Date.now(), changes: 9 }); await p.reload(); t.ok(!await shown(), '9건'); await t.save(p, 32, '2026-08-03'); t.ok(await shown(), '10건 알림 없음'); await p.click('#reminderLater'); t.ok(!await shown(), '나중에'); t.ok((await p.textContent('#stored')).split('마지막 백업').length === 2, '문구 중복');
+  });
+  await test('공유: 파일 전달·성공 시만 백업 처리·미지원이면 숨김', async t => {
+    const a = await t.open([pet('a', [rec('2026-08-01', 30)])]); t.ok(!await a.isVisible('#share'), '미지원인데 표시'); await a.close();
+    await t.ctx.addInitScript(() => { window.shareError = 'AbortError'; navigator.canShare = () => true; navigator.share = async d => { window.shared = await d.files[0].text(); if (window.shareError) throw new DOMException('x', window.shareError); }; });
+    const p = await t.open(); await p.click('#share'); await p.waitForTimeout(100); t.ok(await meta(p) === null && t.msgs.length === 0, '취소했는데 백업 처리');
+    await p.evaluate(() => { window.shareError = 'NotAllowedError'; }); await p.click('#share'); await p.waitForTimeout(100); t.ok(t.msgs.some(m => m.includes('공유하지 못')), '실패 안내 없음');
+    await p.evaluate(() => { window.shareError = ''; }); await p.click('#reminderBackup'); await p.waitForTimeout(100); t.ok((await meta(p)).at && !await p.isVisible('#reminder'), '성공이 기록 안 됨');
+    t.ok(eq(JSON.parse(await p.evaluate(() => window.shared)), backup(await t.data(p))), '공유 내용');
+  });
+  await test('되돌리기: 기록 삭제(안내 버튼), 새로고침 후 개체 삭제', async t => {
+    const s = [pet('a', [{ ...rec('2026-08-01', 30), note: '급여' }]), pet('b')], p = await t.open(s);
+    await p.click('[data-open=a]'); await p.click('summary'); await p.click('[data-delrecord]'); await p.waitForTimeout(100); t.ok((await t.data(p))[0].records.length === 0, '삭제'); await p.click('#toast button'); t.ok(eq(await t.data(p), s), '기록 복구');
+    await p.click('[data-editanimal=a]'); await p.click('#deleteAnimal'); await p.waitForTimeout(100); t.ok((await t.data(p)).length === 1, '개체 삭제'); await p.reload(); await p.click('#undoButton'); t.ok(eq(await t.data(p), s), '개체 복구'); t.ok(!await p.isVisible('#undo'), '되돌린 뒤에도 버튼이 남음');
+  });
+  await test('되돌리기가 새 기록을 덮어쓰지 않음', async t => {
+    const p = await t.open([pet('a', [rec('2026-08-01', 30)])]); await p.click('[data-open=a]'); await p.click('summary'); await p.click('[data-delrecord]'); await p.waitForTimeout(100); await t.save(p, 55, '2026-08-01');
+    await p.click('#undoButton'); await p.waitForTimeout(100); t.ok(eq((await t.data(p))[0].records, [rec('2026-08-01', 55)]), '덮어씀'); t.ok(t.msgs.some(m => m.includes('되돌릴 수 없')), '안내 없음');
+  });
+  await test('되돌리기: 백업 불러오기, 이후 변경이 있으면 확인', async t => {
+    const p = await t.open(seed); await t.imp(p, backup([pet('z')])); await t.save(p, 9, '2026-08-01'); t.answer = false; await p.click('#undoButton'); await p.waitForTimeout(100); t.ok((await t.data(p))[0].id === 'z', '확인 없이 되돌림');
+    t.answer = true; await p.click('#undoButton'); await p.waitForTimeout(100); t.ok(eq(await t.data(p), seed), '복구 안 됨');
+  });
   await test('서비스 워커: 다른 앱 캐시 보존·새 배포 반영·오프라인', async t => {
     const p = await t.open(); await p.evaluate(async () => { await navigator.serviceWorker.getRegistration().then(r => r && r.unregister()); await caches.open('other-app'); });
     await p.reload(); await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForTimeout(400);

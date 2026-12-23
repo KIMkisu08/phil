@@ -1,6 +1,6 @@
 // 온라인이면 항상 서버에 새 버전을 확인하고, 연결이 안 될 때만 보관본을 연다.
 const PREFIX = "reptile-log-static-";
-const CACHE = PREFIX + "v4";
+const CACHE = PREFIX + "v5";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-180.png"];
 
 self.addEventListener("install", e => e.waitUntil(
